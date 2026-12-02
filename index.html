@@ -7,13 +7,24 @@
   <meta name="theme-color" content="#fff7e9">
   <title>시아의 앨범</title>
   <link rel="stylesheet" href="style.css?v=autumn">
+  <style>
+    .autumn-gallery .photo-card img {
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: contain;
+    }
+
+    @media (max-width: 590px) {
+      .autumn-gallery .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
   <script src="album.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top"><span aria-hidden="true">✿</span> 시아의 앨범</a>
-      <a class="nav-link" href="#memories">사진 모아보기</a>
+      <a class="nav-link" href="#autumn-gallery">사진 모아보기</a>
     </div>
   </header>
   <main id="top" class="wrap">
@@ -27,6 +38,29 @@
       <figure class="keepsake">
         <img class="cover" src="sia-cover.jpg" alt="턱을 괴고 밝게 미소 짓는 시아를 손그림으로 그린 앨범 표지" width="1000" height="1000">
       </figure>
+    </section>
+    <section class="memories autumn-gallery" id="autumn-gallery" aria-labelledby="autumn-title">
+      <div class="section-heading"><h2 id="autumn-title">가을 수채화</h2></div>
+      <ul class="gallery">
+        <li>
+          <a class="photo-card" href="sia-family-01-autumn.png">
+            <img src="sia-family-01-autumn.png" width="1254" height="1254" loading="lazy" alt="단풍빛 배경에서 턱을 괴고 가족과 웃는 시아">
+            <strong class="photo-meta">첫 번째 가족사진</strong>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card" href="sia-family-02-autumn.png">
+            <img src="sia-family-02-autumn.png" width="1122" height="1402" loading="lazy" alt="붉은 단풍 아래 가족과 나란히 앉아 웃는 시아">
+            <strong class="photo-meta">두 번째 가족사진</strong>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card" href="sia-white-dress-autumn.png">
+            <img src="sia-white-dress-autumn.png" width="935" height="1683" loading="lazy" alt="붉고 노란 단풍 아래 흰 드레스를 입고 서 있는 시아">
+            <strong class="photo-meta">흰 드레스를 입은 시아</strong>
+          </a>
+        </li>
+      </ul>
     </section>
     <section class="memories" id="memories" aria-labelledby="memories-title">
       <div class="section-heading"><h2 id="memories-title">시아의 순간들</h2><p id="count" aria-live="polite"></p></div>
