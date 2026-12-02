@@ -14,6 +14,8 @@
       object-fit: contain;
     }
 
+    .autumn-gallery .photo-caption { color: var(--muted); }
+
     @media (max-width: 590px) {
       .autumn-gallery .gallery { grid-template-columns: 1fr; }
     }
@@ -45,7 +47,10 @@
         <li>
           <a class="photo-card" href="sia-family-01-autumn.png">
             <img src="sia-family-01-autumn.png" width="1254" height="1254" loading="lazy" alt="단풍빛 배경에서 턱을 괴고 가족과 웃는 시아">
-            <strong class="photo-meta">첫 번째 가족사진</strong>
+            <span class="photo-meta">
+              <strong>첫 번째 가족사진</strong>
+              <span class="photo-caption">2026년 여름 아빠와 함께</span>
+            </span>
           </a>
         </li>
         <li>
