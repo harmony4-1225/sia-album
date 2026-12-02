@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="손녀 시아의 소중한 순간을 담는 가족 사진 앨범">
+  <meta name="theme-color" content="#fdf9ee">
+  <title>시아의 앨범</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="album.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span aria-hidden="true">✿</span> 시아의 앨범</a>
+      <a class="nav-link" href="#memories">사진 모아보기</a>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="dedication">사랑하는 우리 손녀에게</p>
+        <h1 id="title">시아의 앨범</h1>
+        <p class="intro">시아와 함께한 날들을 담아요.<br>작은 순간도 오래 기억할 수 있도록.</p>
+        <button class="button primary" data-add><span aria-hidden="true">＋</span> 사진 추가</button>
+      </div>
+      <figure class="keepsake">
+        <img class="cover" src="sia-cover.jpg" alt="턱을 괴고 밝게 미소 짓는 시아를 손그림으로 그린 앨범 표지" width="1000" height="1000">
+      </figure>
+    </section>
+    <section class="memories" id="memories" aria-labelledby="memories-title">
+      <div class="section-heading"><h2 id="memories-title">시아의 순간들</h2><p id="count" aria-live="polite"></p></div>
+      <p id="storage-error" role="alert" hidden></p>
+      <div id="empty" class="empty" hidden>
+        <div class="empty-icon" aria-hidden="true">♡</div>
+        <h3>시아의 첫 사진을 담아 보세요</h3>
+        <p>사진 한 장에 그날의 이야기를 함께 남겨요.</p>
+        <button class="button secondary" data-add>첫 사진 추가</button>
+      </div>
+      <ul id="gallery" class="gallery" aria-label="시아의 사진"></ul>
+      <p class="storage-note">추가한 사진과 이야기는 이 브라우저에 저장됩니다.</p>
+      <noscript><p>사진을 보거나 추가하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="photo-form" class="dialog-content">
+      <div class="dialog-heading"><h2 id="editor-title">사진 추가</h2><button type="button" class="close" data-close aria-label="닫기">×</button></div>
+      <label id="file-label">사진 <input type="file" id="photo-file" accept="image/*"></label>
+      <label>제목 <input type="text" id="photo-title" maxlength="70" placeholder="예시 · 시아의 첫 산책" required></label>
+      <label>날짜 <input type="date" id="photo-date" required></label>
+      <label>이야기 <textarea id="photo-story" rows="3" maxlength="500" placeholder="그날을 기억할 한마디"></textarea></label>
+      <p id="form-error" role="alert" hidden></p>
+      <button id="save-photo" class="button primary" type="submit">저장</button>
+    </form>
+  </dialog>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="dialog-content">
+      <div class="dialog-heading"><h2 id="viewer-title"></h2><button type="button" class="close" data-close aria-label="닫기">×</button></div>
+      <img id="viewer-image" alt="">
+      <p id="viewer-date" class="photo-date"></p>
+      <p id="viewer-story"></p>
+      <p id="viewer-error" role="alert" hidden></p>
+      <div class="viewer-actions">
+        <button id="edit-photo" class="button secondary" type="button">편집</button>
+        <button id="delete-photo" class="button delete" type="button">삭제</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
