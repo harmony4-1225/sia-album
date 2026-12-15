@@ -18,6 +18,10 @@
 
     .autumn-gallery .photo-caption { color: var(--muted); }
 
+    .growth-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
+    .growth-group { margin-top: 1.75rem; scroll-margin-top: 1.5rem; }
+    .growth-group .section-heading { margin-bottom: .75rem; }
+    .growth-group .section-heading h3 { font-size: 1.25rem; }
     @media (max-width: 590px) {
       .autumn-gallery .gallery { grid-template-columns: 1fr; }
     }
@@ -28,7 +32,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top"><span aria-hidden="true">❄</span> 시아의 앨범</a>
-      <a class="nav-link" href="#autumn-gallery">사진 모아보기</a>
+      <a class="nav-link" href="#family-photos">성장 기록</a>
     </div>
   </header>
   <main id="top" class="wrap">
@@ -73,8 +77,37 @@
       </ul>
     </section>
     <section class="memories family-gallery" id="family-photos" aria-labelledby="family-photos-title">
-      <div class="section-heading"><h2 id="family-photos-title">시아의 사진</h2><p>사진 46장</p></div>
-      <ul class="gallery">
+      <div class="section-heading"><h2 id="family-photos-title">시아의 성장 기록</h2><p>사진 49장</p></div>
+      <nav class="growth-nav" aria-label="성장 기록 연도">
+        <a class="button secondary" href="#growth-2026">2026년</a>
+        <a class="button secondary" href="#growth-undated">날짜 미정</a>
+      </nav>
+      <section class="growth-group" id="growth-2026" aria-labelledby="growth-2026-title">
+        <div class="section-heading"><h3 id="growth-2026-title">2026년</h3><p>사진 2장</p></div>
+        <ul class="gallery">
+        <li>
+          <a class="photo-card" href="sia-family-01-autumn.png">
+            <img src="sia-family-01-autumn.png" width="1254" height="1254" loading="lazy" alt="단풍빛 배경에서 턱을 괴고 가족과 웃는 시아">
+            <span class="photo-meta">
+              <strong>첫 번째 가족사진</strong>
+              <span class="photo-caption">2026년 여름 아빠와 함께</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card" href="sia-family-02-autumn.png">
+            <img src="sia-family-02-autumn.png" width="1122" height="1402" loading="lazy" alt="붉은 단풍 아래 가족과 나란히 앉아 웃는 시아">
+            <span class="photo-meta">
+              <strong>두 번째 가족사진</strong>
+              <span class="photo-caption">2026년 여름 엄마와 함께</span>
+            </span>
+          </a>
+        </li>
+        </ul>
+      </section>
+      <section class="growth-group" id="growth-undated" aria-labelledby="growth-undated-title">
+        <div class="section-heading"><h3 id="growth-undated-title">날짜 미정</h3><p>사진 47장</p></div>
+        <ul class="gallery">
         <li><a class="photo-card" href="1708335439432.jpg"><img src="1708335439432.jpg" loading="lazy" decoding="async" alt="시아의 사진 1"></a></li>
         <li><a class="photo-card" href="1708658074704.jpg"><img src="1708658074704.jpg" loading="lazy" decoding="async" alt="시아의 사진 2"></a></li>
         <li><a class="photo-card" href="1708658074788.jpg"><img src="1708658074788.jpg" loading="lazy" decoding="async" alt="시아의 사진 3"></a></li>
@@ -121,7 +154,14 @@
         <li><a class="photo-card" href="1749178046836.jpg"><img src="1749178046836.jpg" loading="lazy" decoding="async" alt="시아의 사진 44"></a></li>
         <li><a class="photo-card" href="1749178046886.jpg"><img src="1749178046886.jpg" loading="lazy" decoding="async" alt="시아의 사진 45"></a></li>
         <li><a class="photo-card" href="1749178046938.jpg"><img src="1749178046938.jpg" loading="lazy" decoding="async" alt="시아의 사진 46"></a></li>
-      </ul>
+        <li>
+          <a class="photo-card" href="sia-white-dress-autumn.png">
+            <img src="sia-white-dress-autumn.png" width="935" height="1683" loading="lazy" alt="붉고 노란 단풍 아래 흰 드레스를 입고 서 있는 시아">
+            <strong class="photo-meta">흰 드레스를 입은 시아</strong>
+          </a>
+        </li>
+        </ul>
+      </section>
     </section>
     <section class="memories" id="memories" aria-labelledby="memories-title">
       <div class="section-heading"><h2 id="memories-title">시아의 순간들</h2><p id="count" aria-live="polite"></p></div>
