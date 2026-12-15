@@ -16,7 +16,29 @@
 
     .family-gallery .photo-card img { object-fit: contain; }
 
-    .autumn-gallery .photo-caption { color: var(--muted); }
+    .photo-story-card {
+      --story-line: #bccce0;
+      --story-mat: #eaf1f8;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      height: 100%;
+      border-color: var(--story-line);
+    }
+    .photo-story-card:hover { border-color: var(--accent); }
+    .photo-story-card[data-tone="sage"] { --story-line: #a7c1ae; --story-mat: #e8f0e7; }
+    .photo-story-card[data-tone="lilac"] { --story-line: #c1b4d8; --story-mat: #f0eaf8; }
+    .photo-story-card[data-tone="rose"] { --story-line: #d7b3bf; --story-mat: #faedf2; }
+    .photo-story-card[data-tone="gold"] { --story-line: #d8bc82; --story-mat: #fbf1da; }
+    .photo-story-card[data-tone="sea"] { --story-line: #a1c5d6; --story-mat: #e8f5fa; }
+    .photo-story-card[data-tone="maple"] { --story-line: #d2a58b; --story-mat: #faeee4; }
+    .photo-story-card img {
+      background: var(--story-mat);
+      border-bottom: 1px solid var(--story-line);
+    }
+    .photo-story-card .photo-meta { align-content: start; gap: .3rem; }
+    .photo-story-card .photo-caption,
+    .photo-story-text { color: var(--muted); }
+    .photo-story-text { line-height: 1.55; word-break: keep-all; }
 
     .growth-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
     .growth-group { margin-top: 1.75rem; scroll-margin-top: 1.5rem; }
@@ -24,6 +46,11 @@
     .growth-group .section-heading h3 { font-size: 1.25rem; }
     @media (max-width: 590px) {
       .autumn-gallery .gallery { grid-template-columns: 1fr; }
+      .growth-group .gallery { gap: .85rem; }
+      .photo-story-card .photo-meta { padding: .65rem; }
+    }
+    @media (max-width: 420px) {
+      .growth-group .gallery { grid-template-columns: 1fr; }
     }
   </style>
   <script src="album.js" defer></script>
@@ -51,27 +78,32 @@
       <div class="section-heading"><h2 id="autumn-title">가을 수채화</h2></div>
       <ul class="gallery">
         <li>
-          <a class="photo-card" href="sia-family-01-autumn.png">
+          <a class="photo-card photo-story-card" data-tone="maple" href="sia-family-01-autumn.png">
             <img src="sia-family-01-autumn.png" width="1254" height="1254" loading="lazy" alt="단풍빛 배경에서 턱을 괴고 가족과 웃는 시아">
             <span class="photo-meta">
               <strong>첫 번째 가족사진</strong>
               <span class="photo-caption">2026년 여름 아빠와 함께</span>
+              <span class="photo-story-text">단풍빛 속에서 아빠와 시아가 나란히 웃는 장면이에요.</span>
             </span>
           </a>
         </li>
         <li>
-          <a class="photo-card" href="sia-family-02-autumn.png">
+          <a class="photo-card photo-story-card" data-tone="maple" href="sia-family-02-autumn.png">
             <img src="sia-family-02-autumn.png" width="1122" height="1402" loading="lazy" alt="붉은 단풍 아래 가족과 나란히 앉아 웃는 시아">
             <span class="photo-meta">
               <strong>두 번째 가족사진</strong>
               <span class="photo-caption">2026년 여름 엄마와 함께</span>
+              <span class="photo-story-text">붉은 단풍 아래에서 엄마와 시아가 다정하게 기대고 있어요.</span>
             </span>
           </a>
         </li>
         <li>
-          <a class="photo-card" href="sia-white-dress-autumn.png">
+          <a class="photo-card photo-story-card" data-tone="maple" href="sia-white-dress-autumn.png">
             <img src="sia-white-dress-autumn.png" width="935" height="1683" loading="lazy" alt="붉고 노란 단풍 아래 흰 드레스를 입고 서 있는 시아">
-            <strong class="photo-meta">흰 드레스를 입은 시아</strong>
+            <span class="photo-meta">
+              <strong>단풍 아래, 흰 드레스의 시아</strong>
+              <span class="photo-story-text">붉고 노랗게 물든 잎 사이로 흰 드레스와 리본 구두가 돋보여요.</span>
+            </span>
           </a>
         </li>
       </ul>
@@ -86,20 +118,22 @@
         <div class="section-heading"><h3 id="growth-2026-title">2026년</h3><p>사진 2장</p></div>
         <ul class="gallery">
         <li>
-          <a class="photo-card" href="sia-family-01-autumn.png">
+          <a class="photo-card photo-story-card" data-tone="maple" href="sia-family-01-autumn.png">
             <img src="sia-family-01-autumn.png" width="1254" height="1254" loading="lazy" alt="단풍빛 배경에서 턱을 괴고 가족과 웃는 시아">
             <span class="photo-meta">
               <strong>첫 번째 가족사진</strong>
               <span class="photo-caption">2026년 여름 아빠와 함께</span>
+              <span class="photo-story-text">단풍빛 속에서 아빠와 시아가 나란히 웃는 장면이에요.</span>
             </span>
           </a>
         </li>
         <li>
-          <a class="photo-card" href="sia-family-02-autumn.png">
+          <a class="photo-card photo-story-card" data-tone="maple" href="sia-family-02-autumn.png">
             <img src="sia-family-02-autumn.png" width="1122" height="1402" loading="lazy" alt="붉은 단풍 아래 가족과 나란히 앉아 웃는 시아">
             <span class="photo-meta">
               <strong>두 번째 가족사진</strong>
               <span class="photo-caption">2026년 여름 엄마와 함께</span>
+              <span class="photo-story-text">붉은 단풍 아래에서 엄마와 시아가 다정하게 기대고 있어요.</span>
             </span>
           </a>
         </li>
@@ -108,56 +142,427 @@
       <section class="growth-group" id="growth-undated" aria-labelledby="growth-undated-title">
         <div class="section-heading"><h3 id="growth-undated-title">날짜 미정</h3><p>사진 47장</p></div>
         <ul class="gallery">
-        <li><a class="photo-card" href="1708335439432.jpg"><img src="1708335439432.jpg" loading="lazy" decoding="async" alt="시아의 사진 1"></a></li>
-        <li><a class="photo-card" href="1708658074704.jpg"><img src="1708658074704.jpg" loading="lazy" decoding="async" alt="시아의 사진 2"></a></li>
-        <li><a class="photo-card" href="1708658074788.jpg"><img src="1708658074788.jpg" loading="lazy" decoding="async" alt="시아의 사진 3"></a></li>
-        <li><a class="photo-card" href="1711522872313.jpg"><img src="1711522872313.jpg" loading="lazy" decoding="async" alt="시아의 사진 4"></a></li>
-        <li><a class="photo-card" href="1717985388731.jpg"><img src="1717985388731.jpg" loading="lazy" decoding="async" alt="시아의 사진 5"></a></li>
-        <li><a class="photo-card" href="1717985388882.jpg"><img src="1717985388882.jpg" loading="lazy" decoding="async" alt="시아의 사진 6"></a></li>
-        <li><a class="photo-card" href="1717985388941.jpg"><img src="1717985388941.jpg" loading="lazy" decoding="async" alt="시아의 사진 7"></a></li>
-        <li><a class="photo-card" href="1717985389035.jpg"><img src="1717985389035.jpg" loading="lazy" decoding="async" alt="시아의 사진 8"></a></li>
-        <li><a class="photo-card" href="1717985389068.jpg"><img src="1717985389068.jpg" loading="lazy" decoding="async" alt="시아의 사진 9"></a></li>
-        <li><a class="photo-card" href="1717985389108.jpg"><img src="1717985389108.jpg" loading="lazy" decoding="async" alt="시아의 사진 10"></a></li>
-        <li><a class="photo-card" href="1724757502000.jpg"><img src="1724757502000.jpg" loading="lazy" decoding="async" alt="시아의 사진 11"></a></li>
-        <li><a class="photo-card" href="1724757590344.jpg"><img src="1724757590344.jpg" loading="lazy" decoding="async" alt="시아의 사진 12"></a></li>
-        <li><a class="photo-card" href="1724757593848.jpg"><img src="1724757593848.jpg" loading="lazy" decoding="async" alt="시아의 사진 13"></a></li>
-        <li><a class="photo-card" href="1724757596667.jpg"><img src="1724757596667.jpg" loading="lazy" decoding="async" alt="시아의 사진 14"></a></li>
-        <li><a class="photo-card" href="1724757600416.jpg"><img src="1724757600416.jpg" loading="lazy" decoding="async" alt="시아의 사진 15"></a></li>
-        <li><a class="photo-card" href="1724757604938.jpg"><img src="1724757604938.jpg" loading="lazy" decoding="async" alt="시아의 사진 16"></a></li>
-        <li><a class="photo-card" href="1724757612427.jpg"><img src="1724757612427.jpg" loading="lazy" decoding="async" alt="시아의 사진 17"></a></li>
-        <li><a class="photo-card" href="1724757748184.jpg"><img src="1724757748184.jpg" loading="lazy" decoding="async" alt="시아의 사진 18"></a></li>
-        <li><a class="photo-card" href="1724757877519.jpg"><img src="1724757877519.jpg" loading="lazy" decoding="async" alt="시아의 사진 19"></a></li>
-        <li><a class="photo-card" href="1724757902012.jpg"><img src="1724757902012.jpg" loading="lazy" decoding="async" alt="시아의 사진 20"></a></li>
-        <li><a class="photo-card" href="1724758131698.jpg"><img src="1724758131698.jpg" loading="lazy" decoding="async" alt="시아의 사진 21"></a></li>
-        <li><a class="photo-card" href="1724758136214.jpg"><img src="1724758136214.jpg" loading="lazy" decoding="async" alt="시아의 사진 22"></a></li>
-        <li><a class="photo-card" href="1724758139103.jpg"><img src="1724758139103.jpg" loading="lazy" decoding="async" alt="시아의 사진 23"></a></li>
-        <li><a class="photo-card" href="1724758142058.jpg"><img src="1724758142058.jpg" loading="lazy" decoding="async" alt="시아의 사진 24"></a></li>
-        <li><a class="photo-card" href="1724758160197.jpg"><img src="1724758160197.jpg" loading="lazy" decoding="async" alt="시아의 사진 25"></a></li>
-        <li><a class="photo-card" href="1724758162910.jpg"><img src="1724758162910.jpg" loading="lazy" decoding="async" alt="시아의 사진 26"></a></li>
-        <li><a class="photo-card" href="1724758167065.jpg"><img src="1724758167065.jpg" loading="lazy" decoding="async" alt="시아의 사진 27"></a></li>
-        <li><a class="photo-card" href="1724758169823.jpg"><img src="1724758169823.jpg" loading="lazy" decoding="async" alt="시아의 사진 28"></a></li>
-        <li><a class="photo-card" href="1724758291842.jpg"><img src="1724758291842.jpg" loading="lazy" decoding="async" alt="시아의 사진 29"></a></li>
-        <li><a class="photo-card" href="1724758298309.jpg"><img src="1724758298309.jpg" loading="lazy" decoding="async" alt="시아의 사진 30"></a></li>
-        <li><a class="photo-card" href="1724758337768.jpg"><img src="1724758337768.jpg" loading="lazy" decoding="async" alt="시아의 사진 31"></a></li>
-        <li><a class="photo-card" href="1724758345442.jpg"><img src="1724758345442.jpg" loading="lazy" decoding="async" alt="시아의 사진 32"></a></li>
-        <li><a class="photo-card" href="1724758348006.jpg"><img src="1724758348006.jpg" loading="lazy" decoding="async" alt="시아의 사진 33"></a></li>
-        <li><a class="photo-card" href="1724758482943.jpg"><img src="1724758482943.jpg" loading="lazy" decoding="async" alt="시아의 사진 34"></a></li>
-        <li><a class="photo-card" href="1724758512414.jpg"><img src="1724758512414.jpg" loading="lazy" decoding="async" alt="시아의 사진 35"></a></li>
-        <li><a class="photo-card" href="1724758596933.jpg"><img src="1724758596933.jpg" loading="lazy" decoding="async" alt="시아의 사진 36"></a></li>
-        <li><a class="photo-card" href="1724758604008.jpg"><img src="1724758604008.jpg" loading="lazy" decoding="async" alt="시아의 사진 37"></a></li>
-        <li><a class="photo-card" href="1727845210432.jpg"><img src="1727845210432.jpg" loading="lazy" decoding="async" alt="시아의 사진 38"></a></li>
-        <li><a class="photo-card" href="1727845215589.jpg"><img src="1727845215589.jpg" loading="lazy" decoding="async" alt="시아의 사진 39"></a></li>
-        <li><a class="photo-card" href="1740806116502.jpg"><img src="1740806116502.jpg" loading="lazy" decoding="async" alt="시아의 사진 40"></a></li>
-        <li><a class="photo-card" href="1749171639442.jpg"><img src="1749171639442.jpg" loading="lazy" decoding="async" alt="시아의 사진 41"></a></li>
-        <li><a class="photo-card" href="1749178046731.jpg"><img src="1749178046731.jpg" loading="lazy" decoding="async" alt="시아의 사진 42"></a></li>
-        <li><a class="photo-card" href="1749178046787.jpg"><img src="1749178046787.jpg" loading="lazy" decoding="async" alt="시아의 사진 43"></a></li>
-        <li><a class="photo-card" href="1749178046836.jpg"><img src="1749178046836.jpg" loading="lazy" decoding="async" alt="시아의 사진 44"></a></li>
-        <li><a class="photo-card" href="1749178046886.jpg"><img src="1749178046886.jpg" loading="lazy" decoding="async" alt="시아의 사진 45"></a></li>
-        <li><a class="photo-card" href="1749178046938.jpg"><img src="1749178046938.jpg" loading="lazy" decoding="async" alt="시아의 사진 46"></a></li>
         <li>
-          <a class="photo-card" href="sia-white-dress-autumn.png">
+          <a class="photo-card photo-story-card" data-tone="sage" href="1708335439432.jpg">
+            <img src="1708335439432.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>기린 친구와 산책</strong>
+              <span class="photo-story-text">기린 인형을 꼭 안고, 한 손으로 햇살을 가렸어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="lilac" href="1708658074704.jpg">
+            <img src="1708658074704.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>꽃왕관을 쓴 인어</strong>
+              <span class="photo-story-text">분홍 꽃왕관과 보랏빛 인어 꼬리로 꾸몄어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="lilac" href="1708658074788.jpg">
+            <img src="1708658074788.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>인어 공주의 미소</strong>
+              <span class="photo-story-text">소파에 인어 꼬리를 펼치고 살짝 웃었어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="rose" href="1711522872313.jpg">
+            <img src="1711522872313.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>분홍 담요 드레스</strong>
+              <span class="photo-story-text">분홍 담요를 긴 치마처럼 두르고 두 손을 모았어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1717985388731.jpg">
+            <img src="1717985388731.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>두 팔 번쩍</strong>
+              <span class="photo-story-text">노란 학사모 아래, 두 팔을 머리 위로 높이 들었어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1717985388882.jpg">
+            <img src="1717985388882.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>노란 학사모</strong>
+              <span class="photo-story-text">햇살을 받은 노란 학사모와 길게 늘어진 술이 눈에 띄어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1717985388941.jpg">
+            <img src="1717985388941.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>정면을 보고</strong>
+              <span class="photo-story-text">양쪽으로 머리를 묶고 카메라를 똑바로 바라봤어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1717985389035.jpg">
+            <img src="1717985389035.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>장난기 가득</strong>
+              <span class="photo-story-text">졸업 가운을 입은 채 혀를 빼꼼 내밀었어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1717985389068.jpg">
+            <img src="1717985389068.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>볼 옆에 브이</strong>
+              <span class="photo-story-text">알록달록한 팔찌를 찬 손으로 볼 옆에 브이를 만들었어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1717985389108.jpg">
+            <img src="1717985389108.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>잔디 위 졸업사진</strong>
+              <span class="photo-story-text">초록 잔디 위에 노란 가운과 알록달록한 신발이 돋보여요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1724757502000.jpg">
+            <img src="1724757502000.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>다시 보는 두 팔 번쩍</strong>
+              <span class="photo-story-text">노란 가운을 입고 팔을 들어 올린 그 포즈를 한 번 더 담았어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1724757590344.jpg">
+            <img src="1724757590344.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>인어 공주의 등장</strong>
+              <span class="photo-story-text">검은 배경 위로 반짝이는 인어 꼬리와 꽃왕관이 또렷해요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1724757593848.jpg">
+            <img src="1724757593848.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>파도 곁에서</strong>
+              <span class="photo-story-text">잔잔한 파도 위에 인어 공주가 떠 있는 것처럼 꾸몄어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1724757596667.jpg">
+            <img src="1724757596667.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>푸른 바다 위로</strong>
+              <span class="photo-story-text">바위 해안과 짙푸른 바다 앞에 인어 공주가 나타났어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1724757600416.jpg">
+            <img src="1724757600416.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>하얀 모래사장</strong>
+              <span class="photo-story-text">하얀 모래와 푸른 하늘 사이로 보랏빛 인어 꼬리가 펼쳐져요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1724757604938.jpg">
+            <img src="1724757604938.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>해변의 인어 공주</strong>
+              <span class="photo-story-text">바닷가 배경에 인어 공주와 제목을 더해 엽서처럼 꾸몄어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="lilac" href="1724757612427.jpg">
+            <img src="1724757612427.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>소파 위 작은 인어</strong>
+              <span class="photo-story-text">꽃왕관을 쓰고 소파에 앉아 꼬리를 길게 펼쳤어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sage" href="1724757748184.jpg">
+            <img src="1724757748184.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>트리 앞에서</strong>
+              <span class="photo-story-text">빨간 크리스마스 옷을 입고 선물이 놓인 트리 앞에 섰어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1724757877519.jpg">
+            <img src="1724757877519.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>꽃목걸이를 하고</strong>
+              <span class="photo-story-text">노란 꽃목걸이와 분홍 치마를 차려입고 친구들과 섰어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="rose" href="1724757902012.jpg">
+            <img src="1724757902012.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>루돌프 머리띠와 가족사진</strong>
+              <span class="photo-story-text">종이 사슴뿔 머리띠를 쓴 시아와 가족이 함께 웃었어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="lilac" href="1724758131698.jpg">
+            <img src="1724758131698.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>다섯 살 공주</strong>
+              <span class="photo-story-text">보라색 숫자 풍선 옆에서 분홍 드레스와 왕관을 자랑했어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="lilac" href="1724758136214.jpg">
+            <img src="1724758136214.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>케이크 크림 미소</strong>
+              <span class="photo-story-text">입가에 케이크 크림을 묻힌 채 활짝 웃었어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="lilac" href="1724758139103.jpg">
+            <img src="1724758139103.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>케이크 앞에서 가족과</strong>
+              <span class="photo-story-text">하늘색 장식이 가득한 생일 케이크 뒤로 가족이 모였어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="lilac" href="1724758142058.jpg">
+            <img src="1724758142058.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>왕관을 쓰고</strong>
+              <span class="photo-story-text">분홍 드레스를 입고 하얀 장갑을 낀 두 손을 모았어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="rose" href="1724758160197.jpg">
+            <img src="1724758160197.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>폭신한 조끼</strong>
+              <span class="photo-story-text">솜사탕 빛깔 조끼를 입고 손을 턱 가까이 가져갔어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="rose" href="1724758162910.jpg">
+            <img src="1724758162910.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>꽃무늬 원피스</strong>
+              <span class="photo-story-text">자잘한 꽃무늬 원피스를 입고 양팔을 쭉 펼쳤어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="rose" href="1724758167065.jpg">
+            <img src="1724758167065.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>꽃무늬 원피스와 장난기</strong>
+              <span class="photo-story-text">같은 원피스를 입고 한 손을 머리 가까이 올려 포즈를 바꿨어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="rose" href="1724758169823.jpg">
+            <img src="1724758169823.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>토끼 귀를 쫑긋</strong>
+              <span class="photo-story-text">분홍 후드에 달린 토끼 귀 하나를 손으로 들어 올렸어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="maple" href="1724758291842.jpg">
+            <img src="1724758291842.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>호박등 앞 가족사진</strong>
+              <span class="photo-story-text">커다란 호박등과 반짝이는 불빛 앞에 가족이 나란히 앉았어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1724758298309.jpg">
+            <img src="1724758298309.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>햇살이 닿은 얼굴</strong>
+              <span class="photo-story-text">차창으로 들어온 햇살이 머리카락과 볼에 닿았어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="maple" href="1724758337768.jpg">
+            <img src="1724758337768.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>한복을 입고</strong>
+              <span class="photo-story-text">빨간 저고리에 금빛 무늬가 있는 치마를 입고 턱 아래에 손을 댔어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="maple" href="1724758345442.jpg">
+            <img src="1724758345442.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>한 팔을 활짝</strong>
+              <span class="photo-story-text">빨간 한복 소매가 잘 보이도록 한 팔을 옆으로 펼쳤어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="maple" href="1724758348006.jpg">
+            <img src="1724758348006.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>두 손을 모아</strong>
+              <span class="photo-story-text">금빛 소매가 나란히 보이도록 두 손을 턱 아래에 모았어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="rose" href="1724758482943.jpg">
+            <img src="1724758482943.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>분홍 드레스와 브이</strong>
+              <span class="photo-story-text">분홍 드레스를 입고 한 손은 턱에, 다른 손은 눈 옆에 댔어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="maple" href="1724758512414.jpg">
+            <img src="1724758512414.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>꽃을 꽂고 연습 중</strong>
+              <span class="photo-story-text">머리에 흰 꽃을 꽂고 앉아서 두 손으로 막대를 들었어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1724758596933.jpg">
+            <img src="1724758596933.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>물가에서 한 포즈</strong>
+              <span class="photo-story-text">꽃무늬 수영복을 입고 얕은 물에서 한 손으로 얼굴을 가렸어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="rose" href="1724758604008.jpg">
+            <img src="1724758604008.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>하트 안경을 쓴 날</strong>
+              <span class="photo-story-text">분홍 하트 안경을 쓰고 계단 위에서 기념 팻말을 들었어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1727845210432.jpg">
+            <img src="1727845210432.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>아빠의 환한 웃음</strong>
+              <span class="photo-story-text">까만 앞머리 아래로 아빠가 이가 보이게 활짝 웃었어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1727845215589.jpg">
+            <img src="1727845215589.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>아빠의 장난스러운 표정</strong>
+              <span class="photo-story-text">아빠가 턱 밑에 손을 대고 장난스럽게 입술을 모았어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sage" href="1740806116502.jpg">
+            <img src="1740806116502.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>교복을 입고</strong>
+              <span class="photo-story-text">붉은 카디건과 체크 치마 차림으로 양손을 허리에 올렸어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sage" href="1749171639442.jpg">
+            <img src="1749171639442.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>상장을 들고</strong>
+              <span class="photo-story-text">두 손으로 상장을 들어 보이며 수줍게 웃었어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1749178046731.jpg">
+            <img src="1749178046731.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>이가 빠진 자리</strong>
+              <span class="photo-story-text">앞니 하나가 빠져 생긴 작은 빈자리를 가까이서 담았어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1749178046787.jpg">
+            <img src="1749178046787.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>손바닥 위 작은 이</strong>
+              <span class="photo-story-text">빠진 이를 손바닥 가운데에 살며시 올려놓았어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1749178046836.jpg">
+            <img src="1749178046836.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>휴지를 물고 씩</strong>
+              <span class="photo-story-text">휴지를 살짝 문 채 카메라를 보고 웃었어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1749178046886.jpg">
+            <img src="1749178046886.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>조심조심</strong>
+              <span class="photo-story-text">고개를 살짝 숙인 시아의 옆모습을 담았어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1749178046938.jpg">
+            <img src="1749178046938.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>이가 빠져도 환한 미소</strong>
+              <span class="photo-story-text">앞니가 빠진 자리까지 보일 만큼 환하게 웃었어요.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="photo-card photo-story-card" data-tone="maple" href="sia-white-dress-autumn.png">
             <img src="sia-white-dress-autumn.png" width="935" height="1683" loading="lazy" alt="붉고 노란 단풍 아래 흰 드레스를 입고 서 있는 시아">
-            <strong class="photo-meta">흰 드레스를 입은 시아</strong>
+            <span class="photo-meta">
+              <strong>단풍 아래, 흰 드레스의 시아</strong>
+              <span class="photo-story-text">붉고 노랗게 물든 잎 사이로 흰 드레스와 리본 구두가 돋보여요.</span>
+            </span>
           </a>
         </li>
         </ul>
