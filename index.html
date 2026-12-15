@@ -49,6 +49,35 @@
     @media (max-width: 420px) {
       .growth-group .gallery { grid-template-columns: 1fr; }
     }
+
+    .photo-story {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+    .photo-story h4 { margin: 0 0 .85rem; font-size: 1.2rem; color: var(--accent); }
+    .story-grid { align-items: start; }
+    .story-single { grid-template-columns: minmax(0, 26rem); }
+    .story-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .story-small-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 31rem; margin-bottom: 1rem; }
+    .story-feature { grid-column: span 2; }
+    .story-feature img { aspect-ratio: 16 / 10; }
+    .story-birthday { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); }
+    .story-birthday .story-feature { grid-column: 2; grid-row: 1 / span 2; }
+    .story-birthday .story-feature img { aspect-ratio: 4 / 5; }
+    .photo-story-card[data-tone="pine"] { --story-line: #608173; --story-mat: #e4eee8; }
+    .photo-story-card[data-tone="red"] { --story-line: #cb9b9c; --story-mat: #faebeb; }
+    .photo-story-card[data-tone="ivory"] { --story-line: #d2d9e3; --story-mat: #fbfdff; }
+    @media (max-width: 700px) {
+      .story-birthday { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .story-birthday .story-feature { grid-column: 1 / -1; grid-row: 1; }
+      .story-birthday .story-feature img { aspect-ratio: 4 / 3; }
+    }
+    @media (max-width: 420px) {
+      .photo-story .story-grid { grid-template-columns: minmax(0, 1fr); }
+      .photo-story .story-feature { grid-column: 1; }
+      .photo-story .story-small-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
   <script src="album.js" defer></script>
 </head>
@@ -138,7 +167,7 @@
       </section>
       <section class="growth-group" id="growth-undated" aria-labelledby="growth-undated-title">
         <div class="section-heading"><h3 id="growth-undated-title">날짜 미정</h3><p>사진 47장</p></div>
-        <ul class="gallery">
+        <ul class="gallery story-grid story-single watercolor-intro">
         <li>
           <a class="photo-card photo-story-card watercolor-card" data-tone="maple" href="sia-white-dress-autumn.png">
             <img src="sia-white-dress-autumn.png" width="935" height="1683" loading="lazy" alt="붉고 노란 단풍 아래 흰 드레스를 입고 서 있는 시아">
@@ -148,7 +177,11 @@
             </span>
           </a>
         </li>
-        <li>
+        </ul>
+      <section class="photo-story" id="story-giraffe" aria-labelledby="story-giraffe-title">
+        <h4 id="story-giraffe-title">기린 친구와 나들이</h4>
+        <ul class="gallery story-grid story-single">
+<li>
           <a class="photo-card photo-story-card" data-tone="sage" href="1708335439432.jpg">
             <img src="1708335439432.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -157,7 +190,12 @@
             </span>
           </a>
         </li>
-        <li>
+        </ul>
+      </section>
+      <section class="photo-story" id="story-dress-up" aria-labelledby="story-dress-up-title">
+        <h4 id="story-dress-up-title">집에서 만난 작은 인어</h4>
+        <ul class="gallery story-grid">
+<li>
           <a class="photo-card photo-story-card" data-tone="lilac" href="1708658074704.jpg">
             <img src="1708658074704.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -166,7 +204,7 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
           <a class="photo-card photo-story-card" data-tone="lilac" href="1708658074788.jpg">
             <img src="1708658074788.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -175,7 +213,7 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
           <a class="photo-card photo-story-card" data-tone="rose" href="1711522872313.jpg">
             <img src="1711522872313.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -184,52 +222,12 @@
             </span>
           </a>
         </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="gold" href="1717985388731.jpg">
-            <img src="1717985388731.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>두 팔 번쩍</strong>
-              <span class="photo-story-text">노란 학사모 아래, 두 팔을 머리 위로 높이 들었어요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="gold" href="1717985388882.jpg">
-            <img src="1717985388882.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>노란 학사모</strong>
-              <span class="photo-story-text">햇살을 받은 노란 학사모와 길게 늘어진 술이 눈에 띄어요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="gold" href="1717985388941.jpg">
-            <img src="1717985388941.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>정면을 보고</strong>
-              <span class="photo-story-text">양쪽으로 머리를 묶고 카메라를 똑바로 바라봤어요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="gold" href="1717985389035.jpg">
-            <img src="1717985389035.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>장난기 가득</strong>
-              <span class="photo-story-text">졸업 가운을 입은 채 혀를 빼꼼 내밀었어요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="gold" href="1717985389068.jpg">
-            <img src="1717985389068.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>볼 옆에 브이</strong>
-              <span class="photo-story-text">알록달록한 팔찌를 찬 손으로 볼 옆에 브이를 만들었어요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
+        </ul>
+      </section>
+      <section class="photo-story" id="story-graduation" aria-labelledby="story-graduation-title">
+        <h4 id="story-graduation-title">노란 학사모를 쓴 날</h4>
+        <ul class="gallery story-grid">
+<li class="story-feature">
           <a class="photo-card photo-story-card" data-tone="gold" href="1717985389108.jpg">
             <img src="1717985389108.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -238,7 +236,52 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1717985388731.jpg">
+            <img src="1717985388731.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>두 팔 번쩍</strong>
+              <span class="photo-story-text">노란 학사모 아래, 두 팔을 머리 위로 높이 들었어요.</span>
+            </span>
+          </a>
+        </li>
+<li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1717985388882.jpg">
+            <img src="1717985388882.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>노란 학사모</strong>
+              <span class="photo-story-text">햇살을 받은 노란 학사모와 길게 늘어진 술이 눈에 띄어요.</span>
+            </span>
+          </a>
+        </li>
+<li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1717985388941.jpg">
+            <img src="1717985388941.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>정면을 보고</strong>
+              <span class="photo-story-text">양쪽으로 머리를 묶고 카메라를 똑바로 바라봤어요.</span>
+            </span>
+          </a>
+        </li>
+<li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1717985389035.jpg">
+            <img src="1717985389035.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>장난기 가득</strong>
+              <span class="photo-story-text">졸업 가운을 입은 채 혀를 빼꼼 내밀었어요.</span>
+            </span>
+          </a>
+        </li>
+<li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1717985389068.jpg">
+            <img src="1717985389068.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>볼 옆에 브이</strong>
+              <span class="photo-story-text">알록달록한 팔찌를 찬 손으로 볼 옆에 브이를 만들었어요.</span>
+            </span>
+          </a>
+        </li>
+<li>
           <a class="photo-card photo-story-card" data-tone="gold" href="1724757502000.jpg">
             <img src="1724757502000.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -247,52 +290,12 @@
             </span>
           </a>
         </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="sea" href="1724757590344.jpg">
-            <img src="1724757590344.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>인어 공주의 등장</strong>
-              <span class="photo-story-text">검은 배경 위로 반짝이는 인어 꼬리와 꽃왕관이 또렷해요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="sea" href="1724757593848.jpg">
-            <img src="1724757593848.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>파도 곁에서</strong>
-              <span class="photo-story-text">잔잔한 파도 위에 인어 공주가 떠 있는 것처럼 꾸몄어요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="sea" href="1724757596667.jpg">
-            <img src="1724757596667.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>푸른 바다 위로</strong>
-              <span class="photo-story-text">바위 해안과 짙푸른 바다 앞에 인어 공주가 나타났어요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="sea" href="1724757600416.jpg">
-            <img src="1724757600416.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>하얀 모래사장</strong>
-              <span class="photo-story-text">하얀 모래와 푸른 하늘 사이로 보랏빛 인어 꼬리가 펼쳐져요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="sea" href="1724757604938.jpg">
-            <img src="1724757604938.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>해변의 인어 공주</strong>
-              <span class="photo-story-text">바닷가 배경에 인어 공주와 제목을 더해 엽서처럼 꾸몄어요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
+        </ul>
+      </section>
+      <section class="photo-story" id="story-mermaid" aria-labelledby="story-mermaid-title">
+        <h4 id="story-mermaid-title">소파에서 바닷가까지</h4>
+        <ul class="gallery story-grid">
+<li>
           <a class="photo-card photo-story-card" data-tone="lilac" href="1724757612427.jpg">
             <img src="1724757612427.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -301,8 +304,58 @@
             </span>
           </a>
         </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="sage" href="1724757748184.jpg">
+<li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1724757590344.jpg">
+            <img src="1724757590344.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>인어 공주의 등장</strong>
+              <span class="photo-story-text">검은 배경 위로 반짝이는 인어 꼬리와 꽃왕관이 또렷해요.</span>
+            </span>
+          </a>
+        </li>
+<li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1724757593848.jpg">
+            <img src="1724757593848.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>파도 곁에서</strong>
+              <span class="photo-story-text">잔잔한 파도 위에 인어 공주가 떠 있는 것처럼 꾸몄어요.</span>
+            </span>
+          </a>
+        </li>
+<li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1724757596667.jpg">
+            <img src="1724757596667.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>푸른 바다 위로</strong>
+              <span class="photo-story-text">바위 해안과 짙푸른 바다 앞에 인어 공주가 나타났어요.</span>
+            </span>
+          </a>
+        </li>
+<li>
+          <a class="photo-card photo-story-card" data-tone="sea" href="1724757600416.jpg">
+            <img src="1724757600416.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>하얀 모래사장</strong>
+              <span class="photo-story-text">하얀 모래와 푸른 하늘 사이로 보랏빛 인어 꼬리가 펼쳐져요.</span>
+            </span>
+          </a>
+        </li>
+<li class="story-feature">
+          <a class="photo-card photo-story-card" data-tone="sea" href="1724757604938.jpg">
+            <img src="1724757604938.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>해변의 인어 공주</strong>
+              <span class="photo-story-text">바닷가 배경에 인어 공주와 제목을 더해 엽서처럼 꾸몄어요.</span>
+            </span>
+          </a>
+        </li>
+        </ul>
+      </section>
+      <section class="photo-story" id="story-festivities" aria-labelledby="story-festivities-title">
+        <h4 id="story-festivities-title">트리와 꽃목걸이, 그리고 루돌프</h4>
+        <ul class="gallery story-grid">
+<li>
+          <a class="photo-card photo-story-card" data-tone="pine" href="1724757748184.jpg">
             <img src="1724757748184.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
               <strong>트리 앞에서</strong>
@@ -310,7 +363,7 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
           <a class="photo-card photo-story-card" data-tone="gold" href="1724757877519.jpg">
             <img src="1724757877519.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -319,8 +372,8 @@
             </span>
           </a>
         </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="rose" href="1724757902012.jpg">
+<li>
+          <a class="photo-card photo-story-card" data-tone="red" href="1724757902012.jpg">
             <img src="1724757902012.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
               <strong>루돌프 머리띠와 가족사진</strong>
@@ -328,7 +381,12 @@
             </span>
           </a>
         </li>
-        <li>
+        </ul>
+      </section>
+      <section class="photo-story" id="story-birthday" aria-labelledby="story-birthday-title">
+        <h4 id="story-birthday-title">시아의 다섯 번째 생일</h4>
+        <ul class="gallery story-grid story-birthday">
+<li>
           <a class="photo-card photo-story-card" data-tone="lilac" href="1724758131698.jpg">
             <img src="1724758131698.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -337,16 +395,7 @@
             </span>
           </a>
         </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="lilac" href="1724758136214.jpg">
-            <img src="1724758136214.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>케이크 크림 미소</strong>
-              <span class="photo-story-text">입가에 케이크 크림을 묻힌 채 활짝 웃었어요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
+<li class="story-feature">
           <a class="photo-card photo-story-card" data-tone="lilac" href="1724758139103.jpg">
             <img src="1724758139103.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -355,7 +404,16 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
+          <a class="photo-card photo-story-card" data-tone="lilac" href="1724758136214.jpg">
+            <img src="1724758136214.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>케이크 크림 미소</strong>
+              <span class="photo-story-text">입가에 케이크 크림을 묻힌 채 활짝 웃었어요.</span>
+            </span>
+          </a>
+        </li>
+<li>
           <a class="photo-card photo-story-card" data-tone="lilac" href="1724758142058.jpg">
             <img src="1724758142058.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -364,7 +422,12 @@
             </span>
           </a>
         </li>
-        <li>
+        </ul>
+      </section>
+      <section class="photo-story" id="story-home" aria-labelledby="story-home-title">
+        <h4 id="story-home-title">집에서 보낸 하루</h4>
+        <ul class="gallery story-grid story-pair">
+<li>
           <a class="photo-card photo-story-card" data-tone="rose" href="1724758160197.jpg">
             <img src="1724758160197.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -373,25 +436,7 @@
             </span>
           </a>
         </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="rose" href="1724758162910.jpg">
-            <img src="1724758162910.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>꽃무늬 원피스</strong>
-              <span class="photo-story-text">자잘한 꽃무늬 원피스를 입고 양팔을 쭉 펼쳤어요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="rose" href="1724758167065.jpg">
-            <img src="1724758167065.jpg" loading="lazy" decoding="async" alt="">
-            <span class="photo-meta">
-              <strong>꽃무늬 원피스와 장난기</strong>
-              <span class="photo-story-text">같은 원피스를 입고 한 손을 머리 가까이 올려 포즈를 바꿨어요.</span>
-            </span>
-          </a>
-        </li>
-        <li>
+<li>
           <a class="photo-card photo-story-card" data-tone="rose" href="1724758169823.jpg">
             <img src="1724758169823.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -400,7 +445,30 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
+          <a class="photo-card photo-story-card" data-tone="rose" href="1724758162910.jpg">
+            <img src="1724758162910.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>꽃무늬 원피스</strong>
+              <span class="photo-story-text">자잘한 꽃무늬 원피스를 입고 양팔을 쭉 펼쳤어요.</span>
+            </span>
+          </a>
+        </li>
+<li>
+          <a class="photo-card photo-story-card" data-tone="rose" href="1724758167065.jpg">
+            <img src="1724758167065.jpg" loading="lazy" decoding="async" alt="">
+            <span class="photo-meta">
+              <strong>꽃무늬 원피스와 장난기</strong>
+              <span class="photo-story-text">같은 원피스를 입고 한 손을 머리 가까이 올려 포즈를 바꿨어요.</span>
+            </span>
+          </a>
+        </li>
+        </ul>
+      </section>
+      <section class="photo-story" id="story-autumn-light" aria-labelledby="story-autumn-light-title">
+        <h4 id="story-autumn-light-title">호박등과 햇살</h4>
+        <ul class="gallery story-grid story-pair">
+<li>
           <a class="photo-card photo-story-card" data-tone="maple" href="1724758291842.jpg">
             <img src="1724758291842.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -409,8 +477,8 @@
             </span>
           </a>
         </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="gold" href="1724758298309.jpg">
+<li>
+          <a class="photo-card photo-story-card" data-tone="ivory" href="1724758298309.jpg">
             <img src="1724758298309.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
               <strong>햇살이 닿은 얼굴</strong>
@@ -418,8 +486,13 @@
             </span>
           </a>
         </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="maple" href="1724758337768.jpg">
+        </ul>
+      </section>
+      <section class="photo-story" id="story-hanbok" aria-labelledby="story-hanbok-title">
+        <h4 id="story-hanbok-title">한복을 입은 시아</h4>
+        <ul class="gallery story-grid">
+<li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1724758337768.jpg">
             <img src="1724758337768.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
               <strong>한복을 입고</strong>
@@ -427,8 +500,8 @@
             </span>
           </a>
         </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="maple" href="1724758345442.jpg">
+<li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1724758345442.jpg">
             <img src="1724758345442.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
               <strong>한 팔을 활짝</strong>
@@ -436,8 +509,8 @@
             </span>
           </a>
         </li>
-        <li>
-          <a class="photo-card photo-story-card" data-tone="maple" href="1724758348006.jpg">
+<li>
+          <a class="photo-card photo-story-card" data-tone="gold" href="1724758348006.jpg">
             <img src="1724758348006.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
               <strong>두 손을 모아</strong>
@@ -445,7 +518,12 @@
             </span>
           </a>
         </li>
-        <li>
+        </ul>
+      </section>
+      <section class="photo-story" id="story-poses" aria-labelledby="story-poses-title">
+        <h4 id="story-poses-title">시아의 네 가지 포즈</h4>
+        <ul class="gallery story-grid story-pair">
+<li>
           <a class="photo-card photo-story-card" data-tone="rose" href="1724758482943.jpg">
             <img src="1724758482943.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -454,7 +532,7 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
           <a class="photo-card photo-story-card" data-tone="maple" href="1724758512414.jpg">
             <img src="1724758512414.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -463,7 +541,7 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
           <a class="photo-card photo-story-card" data-tone="sea" href="1724758596933.jpg">
             <img src="1724758596933.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -472,7 +550,7 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
           <a class="photo-card photo-story-card" data-tone="rose" href="1724758604008.jpg">
             <img src="1724758604008.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -481,7 +559,12 @@
             </span>
           </a>
         </li>
-        <li>
+        </ul>
+      </section>
+      <section class="photo-story" id="story-dad-and-school" aria-labelledby="story-dad-and-school-title">
+        <h4 id="story-dad-and-school-title">아빠의 웃음과 시아의 학교생활</h4>
+        <ul class="gallery story-grid story-small-pair">
+<li>
           <a class="photo-card photo-story-card" data-tone="gold" href="1727845210432.jpg">
             <img src="1727845210432.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -490,7 +573,7 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
           <a class="photo-card photo-story-card" data-tone="gold" href="1727845215589.jpg">
             <img src="1727845215589.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -499,7 +582,9 @@
             </span>
           </a>
         </li>
-        <li>
+        </ul>
+        <ul class="gallery story-grid story-pair">
+<li>
           <a class="photo-card photo-story-card" data-tone="sage" href="1740806116502.jpg">
             <img src="1740806116502.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -508,7 +593,7 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
           <a class="photo-card photo-story-card" data-tone="sage" href="1749171639442.jpg">
             <img src="1749171639442.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -517,7 +602,12 @@
             </span>
           </a>
         </li>
-        <li>
+        </ul>
+      </section>
+      <section class="photo-story" id="story-tooth" aria-labelledby="story-tooth-title">
+        <h4 id="story-tooth-title">작은 이, 큰 웃음</h4>
+        <ul class="gallery story-grid">
+<li>
           <a class="photo-card photo-story-card" data-tone="sea" href="1749178046731.jpg">
             <img src="1749178046731.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -526,7 +616,7 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
           <a class="photo-card photo-story-card" data-tone="sea" href="1749178046787.jpg">
             <img src="1749178046787.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -535,7 +625,7 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
           <a class="photo-card photo-story-card" data-tone="sea" href="1749178046836.jpg">
             <img src="1749178046836.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -544,7 +634,7 @@
             </span>
           </a>
         </li>
-        <li>
+<li>
           <a class="photo-card photo-story-card" data-tone="sea" href="1749178046886.jpg">
             <img src="1749178046886.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -553,7 +643,7 @@
             </span>
           </a>
         </li>
-        <li>
+<li class="story-feature">
           <a class="photo-card photo-story-card" data-tone="sea" href="1749178046938.jpg">
             <img src="1749178046938.jpg" loading="lazy" decoding="async" alt="">
             <span class="photo-meta">
@@ -563,6 +653,7 @@
           </a>
         </li>
         </ul>
+      </section>
       </section>
     </section>
     <section class="memories" id="memories" aria-labelledby="memories-title">
